@@ -6,7 +6,9 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 - [x] Nichos definidos (2026-12-27): Setup & Tech, Casa & Organização e
       Beleza & Autocuidado — ver docs/NICHO-E-PRODUTOS.md
 - [x] Linha inicial de 12 produtos no catálogo (preços-alvo)
-- [ ] Validar fornecedor de cada produto (checklist em NICHO-E-PRODUTOS.md)
+- [x] Levantamento público de custos/concorrência dos 12 produtos
+      (docs/VALIDACAO-FORNECEDORES.md) e ajustes de versão/preço/kit
+- [ ] Cotar custo real nas plataformas (depende de CNPJ/MEI) ou lote-teste no atacado
 - [ ] Pedido-teste e foto real de cada produto aprovado
 - [ ] Fechar margem e preço final de cada produto
 

@@ -262,3 +262,5 @@ input, select {
   .filters, .footer__grid { grid-template-columns: 1fr; }
   .topbar { font-size: 0.75rem; }
 }
+
+.summary__free { color: var(--muted); font-size: 0.92rem; margin: 0.4rem 0 0; }

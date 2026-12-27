@@ -317,7 +317,12 @@
     return (
       '<aside class="summary"><h2>Resumo do pedido</h2>' +
       '<div class="summary__line"><span>Subtotal</span><strong>' + money(subtotal) + "</strong></div>" +
-      '<div class="summary__line"><span>Frete</span><span>Calculado no checkout</span></div>' +
+      '<div class="summary__line"><span>Frete</span><span>' +
+      (subtotal >= 199 ? "Grátis 🎉" : "Calculado no checkout") + "</span></div>" +
+      (subtotal >= 199
+        ? ""
+        : '<p class="summary__free">Faltam <strong>' + money(199 - subtotal) +
+          "</strong> para frete grátis (pedidos acima de R$ 199).</p>") +
       '<div class="summary__line summary__line--total"><span>Total</span><strong>' + money(subtotal) + "</strong></div>" +
       (showCheckoutBtn
         ? '<a class="btn btn--primary btn--block btn--lg" href="#/checkout">Finalizar compra</a>' +

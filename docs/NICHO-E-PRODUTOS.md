@@ -18,6 +18,11 @@ que não performar sai sem derrubar a loja inteira.
 Preços são **alvos de venda** planejados. Nenhum produto entra à venda de
 verdade antes da validação de fornecedor abaixo.
 
+> **Atualização 2026-12-27:** a validação de custos foi feita e a linha
+> foi ajustada (versões, kits e preços) — ver
+> [VALIDACAO-FORNECEDORES.md](VALIDACAO-FORNECEDORES.md), que prevalece
+> sobre a lista abaixo.
+
 ### Setup & Tech
 - Light Bar LED para monitor — R$ 149,90
 - Fita LED RGB 5m com controle — R$ 79,90
