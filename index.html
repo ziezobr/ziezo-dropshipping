@@ -2,10 +2,30 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZIEZO Store — Setup, Casa e Beleza</title>
-  <meta name="description" content="ZIEZO Store: Setup & Tech, Casa & Organização e Beleza & Autocuidado, com compra simples e entrega para todo o Brasil." />
-  <meta name="theme-color" content="#ffffff" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ZIEZO Store — Setup, Casa e Autocuidado</title>
+  <meta name="description" content="Produtos para setup, casa e autocuidado com envio para todo o Brasil. Frete grátis em pedidos acima de R$ 199. Pague no Pix, cartão ou boleto." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <!-- Open Graph / Twitter. og:image (URL absoluta 1200x630) entra na
+       publicação, quando existir domínio da loja no ar — ver docs/ROADMAP.md. -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZIEZO Store" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="ZIEZO Store — Setup, Casa e Autocuidado" />
+  <meta property="og:description" content="Produtos para setup, casa e autocuidado com envio para todo o Brasil. Frete grátis acima de R$ 199." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="ZIEZO Store — Setup, Casa e Autocuidado" />
+  <meta name="twitter:description" content="Setup, casa e autocuidado com envio para todo o Brasil. Frete grátis acima de R$ 199." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "name": "ZIEZO Store",
+        "sameAs": ["https://www.instagram.com/ziezoficial/"] },
+      { "@type": "WebSite", "name": "ZIEZO Store", "inLanguage": "pt-BR" }
+    ]
+  }
+  </script>
   <!-- Logo ZIEZO embutida (data URI) para o site funcionar em qualquer
        hospedagem estática; arquivo-fonte em assets/img/logo-ziezo.jpg,
        recorte otimizado em assets/img/logo-ziezo-mark.jpg. -->
@@ -18,7 +38,7 @@
 
   <div class="topbar">
     <div class="container topbar__inner">
-      <span>Frete grátis em pedidos acima de R$ 199</span>
+      <span>Frete grátis em pedidos acima de R$ 199 · Troca ou devolução em até 7 dias</span>
     </div>
   </div>
 
@@ -32,24 +52,24 @@
       <form class="search" id="header-search" role="search">
         <label class="sr-only" for="header-search-input">Buscar produtos</label>
         <input id="header-search-input" name="q" type="search" autocomplete="off"
-               placeholder="Buscar produtos" />
+               placeholder="Buscar luminária, espelho LED, fita RGB…" enterkeyhint="search" inputmode="search" />
         <button type="submit" aria-label="Buscar">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
         </button>
       </form>
 
       <div class="header__actions">
         <a class="header__link" href="#/contato">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12v1.5"/><path d="M12 17h.01"/></svg>
           <span>Ajuda</span>
         </a>
         <a class="header__link cart-btn" href="#/carrinho" aria-label="Abrir carrinho">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2A2 2 0 0 0 9.4 17h8.9a2 2 0 0 0 2-1.6L22 7H6.1L5.7 5H3v-2Zm6 16a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 9 19Zm9 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 18 19Z" transform="translate(0 -1)"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M3 3.5h2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 7H6"/></svg>
           <span>Carrinho</span>
           <span class="cart-count" id="cart-count" hidden>0</span>
         </a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
         </button>
       </div>
     </div>
@@ -62,37 +82,37 @@
         <a href="#/catalogo?cat=Casa%20%26%20Organiza%C3%A7%C3%A3o">Casa &amp; Organização</a>
         <a href="#/catalogo?cat=Beleza%20%26%20Autocuidado">Beleza &amp; Autocuidado</a>
         <span class="catbar__spacer"></span>
-        <a href="#/sobre">Sobre</a>
-        <a href="#/contato">Contato</a>
-        <a href="#/trocas">Trocas e devoluções</a>
+        <a class="catbar__secondary" href="#/sobre">Sobre</a>
+        <a class="catbar__secondary" href="#/contato">Contato</a>
+        <a class="catbar__secondary" href="#/trocas">Trocas e devoluções</a>
       </div>
     </nav>
   </header>
 
   <main id="conteudo" class="main" tabindex="-1">
-    <div id="app" aria-live="polite"></div>
-  </main>
-
-  <section class="benefits-bar" aria-label="Vantagens de comprar na ZIEZO Store">
+    <div id="app"></div>
+    <aside class="benefits-bar" aria-label="Vantagens de comprar na ZIEZO Store">
+    <h2 class="sr-only">Vantagens de comprar na ZIEZO Store</h2>
     <div class="container benefits-bar__grid">
       <div class="benefit">
         <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span>
-        <div><strong>Frete grátis acima de R$ 199</strong><p>Entrega para todo o Brasil, com rastreio.</p></div>
+        <div><strong>Frete grátis acima de R$ 199</strong><p>Para todo o Brasil. Abaixo desse valor, o frete é calculado no checkout.</p></div>
       </div>
       <div class="benefit">
-        <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-        <div><strong>Compra protegida</strong><p>Pix, cartão ou boleto, com confirmação do pedido.</p></div>
+        <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span>
+        <div><strong>Envio para todo o Brasil</strong><p>Produtos de setup, casa e autocuidado em um catálogo enxuto.</p></div>
       </div>
       <div class="benefit">
         <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></span>
-        <div><strong>Troca e devolução em 7 dias</strong><p>Desistiu da compra? Devolva em até 7 dias após o recebimento.</p></div>
+        <div><strong>Troca ou devolução em 7 dias</strong><p>Desistiu? Devolva em até 7 dias após o recebimento.</p></div>
       </div>
       <div class="benefit">
         <span class="benefit__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/></svg></span>
         <div><strong>Pix, cartão ou boleto</strong><p>Cartão de crédito em até 3x sem juros.</p></div>
       </div>
     </div>
-  </section>
+    </aside>
+  </main>
 
   <footer class="footer">
     <div class="container footer__grid">
@@ -102,43 +122,33 @@
           <span class="brand__word">ZIEZO<small>STORE</small></span>
         </a>
         <p>Produtos de setup, casa e autocuidado, com envio para todo o Brasil.</p>
-        <p class="footer__note">Loja em construção — linha inicial de produtos, em validação com fornecedores.</p>
+        <p>E-mail: <a href="mailto:ziezomkt@gmail.com">ziezomkt@gmail.com</a><br />WhatsApp: <a href="https://wa.me/5534991852876" target="_blank" rel="noopener">(34) 99185-2876</a></p>
         <div class="pay-badges" aria-label="Formas de pagamento">
           <span>Pix</span><span>Cartão de crédito</span><span>Boleto</span>
         </div>
       </div>
       <nav aria-label="Loja">
-        <h3>Loja</h3>
+        <h2>Loja</h2>
         <a href="#/catalogo">Catálogo</a>
         <a href="#/carrinho">Carrinho</a>
         <a href="#/checkout">Finalizar compra</a>
       </nav>
       <nav aria-label="Departamentos">
-        <h3>Departamentos</h3>
+        <h2>Departamentos</h2>
         <a href="#/catalogo?cat=Setup%20%26%20Tech">Setup &amp; Tech</a>
         <a href="#/catalogo?cat=Casa%20%26%20Organiza%C3%A7%C3%A3o">Casa &amp; Organização</a>
         <a href="#/catalogo?cat=Beleza%20%26%20Autocuidado">Beleza &amp; Autocuidado</a>
       </nav>
       <nav aria-label="Ajuda">
-        <h3>Ajuda</h3>
+        <h2>Ajuda</h2>
         <a href="#/sobre">Sobre a ZIEZO</a>
         <a href="#/contato">Contato</a>
         <a href="#/trocas">Trocas e devoluções</a>
       </nav>
-      <div>
-        <h3>Receba ofertas</h3>
-        <p class="footer__note">Novidades e promoções direto no seu e-mail.</p>
-        <form class="newsletter" id="newsletter-form">
-          <label class="sr-only" for="newsletter-email">Seu e-mail</label>
-          <input id="newsletter-email" type="email" placeholder="Seu e-mail" required autocomplete="email" />
-          <button type="submit">Assinar</button>
-        </form>
-        <p class="newsletter__msg" id="newsletter-msg" role="status"></p>
-      </div>
     </div>
     <div class="container footer__bottom">
       <span>© <span id="ano"></span> ZIEZO Store. Todos os direitos reservados.</span>
-      <span>Atendimento em português, de segunda a sexta, das 9h às 18h</span>
+      <span>Atendimento em português pelo e-mail e WhatsApp</span>
     </div>
   </footer>
 

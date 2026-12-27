@@ -27,12 +27,21 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 ## 3. Operação
 - [ ] Fluxo do pedido até o fornecedor (manual no início ou automatizado)
 - [ ] Frete e prazo reais por região
-- [ ] E-mail/WhatsApp oficiais de atendimento
+- [x] E-mail/WhatsApp oficiais de atendimento no site (ziezomkt@gmail.com /
+      (34) 99185-2876, confirmados pelo dono em 2026-12-27)
+- [ ] Newsletter só volta com serviço de e-mail conectado (formulário
+      removido: não prometer envio que não acontece)
+- [ ] Logo vetorial (SVG/AI/EPS/PDF) ou PNG transparente ≥2000px do dono;
+      hoje só há JPG 240px do Instagram, ok para header/footer/favicon
 - [ ] CNPJ/MEI e emissão de nota, conforme o volume
 
 ## 4. Publicação e domínio
 - [ ] Publicar (GitHub Pages ou Cloudflare Pages)
 - [ ] Apontar o domínio (ex.: loja.ziezo.com.br)
+- [ ] SEO de publicação: pré-renderizar uma página HTML por rota
+      (produto/departamento) com title/meta/OG/JSON-LD próprios — rota por
+      hash não indexa produto nem gera preview de link; og:image absoluta
+      1200x630, canonical, robots.txt, sitemap.xml e 404 real entram aqui
 - [ ] Instalar analytics e pixel de anúncios
 
 ## 5. Vendas
@@ -41,3 +50,20 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 - [ ] Página de rastreio do pedido para o cliente
 
 - 2026-12-27: layout refeito em padrão profissional de marketplace (fundo claro, neutros, um acento azul, sem gradiente/emoji/glow), com componentes adaptados do 21st.dev ecommerce (Product Card Aspect Ratio, Product List 01, Ecommerce Category Page, Shop by Category Grid, Product Detail Page, Shipping Info Cards). Feedback do Henzo sobre o redesign anterior: "tá muito (IA), faça profissional".
+
+- 2026-12-27: rodada final de polimento com auditoria de 9 especialistas
+  (referências 21st.dev/marketplace, design system, copy, QA/UX, imagem/
+  ícones, conversão, SEO, mobile, marca). Verdade comercial: precoAntigo
+  zerado (desconto nunca praticado não é exibido), fora "compra protegida"/
+  rastreio/aprovação imediata/ordenação por vendas-avaliação zero/textos de
+  bastidor/newsletter sem serviço/horário inventado; contato oficial real;
+  subtotal rotulado enquanto frete não é calculado. Marca: CTA de compra
+  preto #0a0a0a, acento azul próprio #0b4fd6, wordmark ajustado. Mobile de
+  app: inputs 16px (sem zoom iOS), alvos ≥44px, departamentos em fileira
+  rolável, CTA fixo inferior em produto/carrinho/checkout com safe-area,
+  resumo recolhível no checkout. Conversão: busca sem acento com sinônimos,
+  filtros ao trocar + chips removíveis, toast com ações e desfazer remoção,
+  sugestão de item para fechar frete grátis, economia real do kit
+  espelho+nécessaire (R$ 9,90), vazios com destaques, máscaras CEP/telefone,
+  erro de checkout específico com foco. SEO: title/description por rota,
+  OG/Twitter estáticos (og:image na publicação), JSON-LD sem dado inventado.

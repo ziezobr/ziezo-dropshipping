@@ -7,7 +7,11 @@
  * Antes de vender de verdade, cada item precisa de fornecedor validado
  * (custo + frete + prazo confirmados e pedido-teste) e foto real no campo
  * `imagem`. `avaliacao` e `vendas` ficam em 0 até existirem dados reais —
- * a loja não exibe avaliação inventada.
+ * a loja não exibe avaliação inventada. `precoAntigo` fica em 0 até existir
+ * preço anterior efetivamente praticado — desconto sem histórico real é
+ * propaganda enganosa; a loja não exibe riscado nem "% OFF" sem esse dado.
+ * `componentes` (kits) lista os ids dos itens vendidos separadamente, para
+ * mostrar a economia real do kit com a conta.
  */
 window.ZIEZO_PRODUCTS = [
   /* ---------------- Setup & Tech ---------------- */
@@ -17,14 +21,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Light Bar LED para Monitor — Iluminação de Setup",
     categoria: "Setup & Tech",
     preco: 149.9,
-    precoAntigo: 229.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    gradiente: ["#6366f1", "#06b6d4"],
     imagem: "",
     descricao:
-      "Barra de luz que encaixa no topo do monitor e ilumina a mesa sem reflexo na tela. Temperatura de cor ajustável para jogar, trabalhar e gravar sem forçar a vista.",
+      "Encaixa no topo do monitor e ilumina a mesa sem reflexo na tela. Temperatura de cor ajustável.",
   },
   {
     id: "fita-led-rgb",
@@ -32,14 +35,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Kit 2 Fitas LED RGB 5m com Controle — Setup e Quarto",
     categoria: "Setup & Tech",
     preco: 99.9,
-    precoAntigo: 159.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    gradiente: ["#8b5cf6", "#ec4899"],
     imagem: "",
     descricao:
-      "Dois rolos de 5 metros de LED RGB autoadesivo com controle remoto: um para a mesa/monitor e outro para prateleira ou quarto. Instalação em minutos, sem ferramentas.",
+      "Dois rolos de 5 metros com controle remoto e fita autoadesiva. Um para a mesa, outro para prateleira ou quarto.",
   },
   {
     id: "suporte-headset",
@@ -47,14 +49,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Suporte de Headset RGB com Hub USB",
     categoria: "Setup & Tech",
     preco: 109.9,
-    precoAntigo: 169.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    gradiente: ["#334155", "#6366f1"],
     imagem: "",
     descricao:
-      "Headset sempre à mão, iluminação RGB que combina com o setup e hub USB para conectar periféricos e carregar o celular. Base estável antiderrapante.",
+      "Suporte de mesa com iluminação RGB e hub USB para periféricos. Base antiderrapante.",
   },
   {
     id: "kit-organizador-cabos",
@@ -62,14 +63,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Kit Organizador de Cabos para Setup",
     categoria: "Setup & Tech",
     preco: 49.9,
-    precoAntigo: 89.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    gradiente: ["#0ea5e9", "#22c55e"],
     imagem: "",
     descricao:
-      "Canaleta, clips adesivos e abraçadeiras reutilizáveis para esconder os cabos do PC, monitor e carregadores. Mesa organizada sem obra e sem ferramentas.",
+      "Canaleta, clips adesivos e abraçadeiras reutilizáveis para organizar os cabos do PC, do monitor e dos carregadores.",
   },
 
   /* ---------------- Casa & Organização ---------------- */
@@ -79,14 +79,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Kit 3 Luminárias com Sensor Recarregáveis",
     categoria: "Casa & Organização",
     preco: 89.9,
-    precoAntigo: 149.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    gradiente: ["#f59e0b", "#ef4444"],
     imagem: "",
     descricao:
-      "Acende sozinha ao detectar movimento e apaga depois de alguns segundos. Recarregável via USB, instalação magnética sem furos: corredor, armário, escada e banheiro.",
+      "Acendem ao detectar movimento e apagam sozinhas. Recarregáveis via USB, fixação magnética sem furos. Para corredor, armário, escada e banheiro.",
   },
   {
     id: "escova-limpeza-eletrica",
@@ -94,14 +93,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Escova de Limpeza Elétrica 5 em 1 Recarregável",
     categoria: "Casa & Organização",
     preco: 89.9,
-    precoAntigo: 149.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    gradiente: ["#06b6d4", "#3b82f6"],
     imagem: "",
     descricao:
-      "Limpeza pesada sem esfregar na mão: banheiro, rejunte, fogão e pia com 5 cabeças intercambiáveis e bateria recarregável.",
+      "Escova elétrica recarregável com 5 cabeças intercambiáveis, para banheiro, rejunte, fogão e pia.",
   },
   {
     id: "organizador-giratorio",
@@ -109,14 +107,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Organizador Giratório 360° de 2 Andares para Cozinha",
     categoria: "Casa & Organização",
     preco: 69.9,
-    precoAntigo: 119.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    gradiente: ["#ec4899", "#f59e0b"],
     imagem: "",
     descricao:
-      "Dois andares giratórios para temperos, molhos e utensílios sempre à mão. Base antiderrapante, borda de contenção e material fácil de limpar.",
+      "Dois andares giratórios para temperos, molhos e utensílios. Base antiderrapante e borda de contenção.",
   },
   {
     id: "organizador-gavetas-kit",
@@ -124,14 +121,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Kit 6 Organizadores de Gaveta Dobráveis",
     categoria: "Casa & Organização",
     preco: 79.9,
-    precoAntigo: 129.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    gradiente: ["#10b981", "#84cc16"],
     imagem: "",
     descricao:
-      "Divisórias dobráveis para roupas, acessórios e miudezas. Gaveta arrumada em minutos e kit que se guarda ocupando quase nada de espaço.",
+      "Seis divisórias dobráveis para roupas e acessórios. Dobram para guardar ocupando pouco espaço.",
   },
 
   /* ---------------- Beleza & Autocuidado ---------------- */
@@ -141,14 +137,14 @@ window.ZIEZO_PRODUCTS = [
     nome: "Kit Espelho LED Portátil + Nécessaire Organizadora",
     categoria: "Beleza & Autocuidado",
     preco: 119.9,
-    precoAntigo: 189.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    gradiente: ["#db2777", "#8b5cf6"],
     imagem: "",
+    componentes: ["espelho-led-portatil", "necessaire-organizadora"],
     descricao:
-      "O kit completo de autocuidado: espelho LED recarregável com intensidade ajustável e nécessaire com compartimentos para maquiagem e skincare. Em casa ou na viagem, tudo no lugar.",
+      "Espelho LED recarregável com intensidade ajustável e nécessaire com compartimentos para maquiagem e skincare.",
   },
   {
     id: "espelho-led-portatil",
@@ -156,14 +152,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Espelho LED Portátil Recarregável",
     categoria: "Beleza & Autocuidado",
     preco: 79.9,
-    precoAntigo: 129.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    gradiente: ["#f97316", "#facc15"],
     imagem: "",
     descricao:
-      "Iluminação uniforme para maquiagem e skincare em qualquer lugar, com intensidade ajustável e bateria recarregável. Dobra e cabe na bolsa.",
+      "Iluminação uniforme com intensidade ajustável, bateria recarregável. Dobra e cabe na bolsa.",
   },
   {
     id: "escova-facial-eletrica",
@@ -171,14 +166,13 @@ window.ZIEZO_PRODUCTS = [
     nome: "Escova Facial Elétrica 6 em 1 de Silicone",
     categoria: "Beleza & Autocuidado",
     preco: 79.9,
-    precoAntigo: 129.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    gradiente: ["#06b6d4", "#a78bfa"],
     imagem: "",
     descricao:
-      "Limpeza facial suave com cerdas de silicone e vibração ajustável, à prova de respingos. Recarregável e fácil de higienizar.",
+      "Cerdas de silicone com vibração ajustável, resistente a respingos. Recarregável.",
   },
   {
     id: "necessaire-organizadora",
@@ -186,13 +180,12 @@ window.ZIEZO_PRODUCTS = [
     nome: "Nécessaire Organizadora de Viagem",
     categoria: "Beleza & Autocuidado",
     preco: 49.9,
-    precoAntigo: 89.9,
+    precoAntigo: 0,
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    gradiente: ["#db2777", "#f59e0b"],
     imagem: "",
     descricao:
-      "Compartimentos para maquiagem, skincare e acessórios, com gancho para pendurar e material impermeável. Tudo no lugar, em casa ou na viagem.",
+      "Compartimentos para maquiagem e skincare, gancho para pendurar e tecido impermeável.",
   },
 ];
