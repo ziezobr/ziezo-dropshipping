@@ -3,10 +3,12 @@
 Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 
 ## 1. Nicho e produtos reais
-- [ ] Definir o nicho (casa, tech, beleza, fitness ou outro)
-- [ ] Escolher os primeiros produtos e o fornecedor de cada um
-- [ ] Substituir os exemplos em `assets/js/products.js` (com fotos reais)
-- [ ] Definir margem e preço final de cada produto
+- [x] Nichos definidos (2026-12-27): Setup & Tech, Casa & Organização e
+      Beleza & Autocuidado — ver docs/NICHO-E-PRODUTOS.md
+- [x] Linha inicial de 12 produtos no catálogo (preços-alvo)
+- [ ] Validar fornecedor de cada produto (checklist em NICHO-E-PRODUTOS.md)
+- [ ] Pedido-teste e foto real de cada produto aprovado
+- [ ] Fechar margem e preço final de cada produto
 
 ## 2. Pagamento
 - [ ] Escolher o gateway (ex.: Mercado Pago, Pagar.me, Asaas, Stripe)

@@ -137,6 +137,16 @@
     );
   }
 
+  function ratingHtml(p) {
+    if (!p.avaliacao) return "";
+    return (
+      '<p class="card__rating" aria-label="Avaliação ' + p.avaliacao + ' de 5">★ ' +
+      String(p.avaliacao).replace(".", ",") +
+      (p.vendas ? " <span>(" + p.vendas.toLocaleString("pt-BR") + " vendidos)</span>" : "") +
+      "</p>"
+    );
+  }
+
   function productCard(p) {
     return (
       '<article class="card">' +
@@ -144,8 +154,7 @@
       '<div class="card__body">' +
       '<p class="card__cat">' + esc(p.categoria) + "</p>" +
       '<h3 class="card__title"><a href="#/produto/' + esc(p.slug) + '">' + esc(p.nome) + "</a></h3>" +
-      '<p class="card__rating" aria-label="Avaliação ' + p.avaliacao + ' de 5">★ ' +
-      String(p.avaliacao).replace(".", ",") + " <span>(" + p.vendas.toLocaleString("pt-BR") + " vendidos)</span></p>" +
+      ratingHtml(p) +
       priceHtml(p) +
       '<button class="btn btn--primary btn--block" type="button" data-add="' + esc(p.id) + '">Adicionar ao carrinho</button>' +
       "</div></article>"
@@ -169,7 +178,7 @@
       '<section class="hero"><div class="container hero__inner">' +
       '<p class="hero__kicker">ZIEZO Store</p>' +
       "<h1>Produtos que resolvem,<br />preço que cabe no bolso.</h1>" +
-      "<p>Seleção de itens úteis para casa, tech, beleza e treino — com compra simples e entrega para todo o Brasil.</p>" +
+      "<p>Setup &amp; Tech, Casa &amp; Organização e Beleza &amp; Autocuidado — produtos úteis, compra simples e entrega para todo o Brasil.</p>" +
       '<div class="hero__cta"><a class="btn btn--primary btn--lg" href="#/catalogo">Ver catálogo</a>' +
       '<a class="btn btn--ghost btn--lg" href="#/sobre">Conhecer a ZIEZO</a></div>' +
       "</div></section>" +
@@ -182,7 +191,7 @@
       "</div></section>" +
 
       '<section class="container section"><div class="section__head">' +
-      '<h2 class="section__title">Mais vendidos</h2>' +
+      '<h2 class="section__title">Destaques da loja</h2>' +
       '<a href="#/catalogo">Ver todos →</a></div>' +
       '<div class="grid">' + destaques.map(productCard).join("") + "</div></section>" +
 
@@ -256,8 +265,7 @@
       '<div class="product__info">' +
       '<p class="card__cat">' + esc(p.categoria) + "</p>" +
       "<h1>" + esc(p.nome) + "</h1>" +
-      '<p class="card__rating">★ ' + String(p.avaliacao).replace(".", ",") +
-      " <span>(" + p.vendas.toLocaleString("pt-BR") + " vendidos)</span></p>" +
+      ratingHtml(p) +
       priceHtml(p) +
       '<p class="product__desc">' + esc(p.descricao) + "</p>" +
       '<div class="product__buy">' +
@@ -322,7 +330,7 @@
   function viewCart() {
     var cart = loadCart();
     if (!cart.length) {
-      return emptyState("Seu carrinho está vazio", "Que tal dar uma olhada nos mais vendidos?", "#/catalogo", "Ver catálogo");
+      return emptyState("Seu carrinho está vazio", "Que tal dar uma olhada nos destaques da loja?", "#/catalogo", "Ver catálogo");
     }
     return (
       '<section class="container section"><h1 class="section__title">Carrinho</h1>' +
@@ -395,7 +403,7 @@
     else if (path === "/checkout") html = viewCheckout();
     else if (path === "/sobre") {
       html = viewSimple("Sobre a ZIEZO", [
-        "A ZIEZO Store nasceu para simplificar a compra online: produtos úteis, preço justo e atendimento em português, sem letra miúda.",
+        "A ZIEZO Store nasceu para simplificar a compra online: produtos úteis, preço justo e atendimento em português, sem letra miúda. São três departamentos — Setup &amp; Tech, Casa &amp; Organização e Beleza &amp; Autocuidado.",
         "Trabalhamos com fornecedores parceiros e acompanhamos cada pedido até a entrega, para você comprar com tranquilidade.",
       ]);
     } else if (path === "/contato") {

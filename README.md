@@ -1,6 +1,9 @@
 # ZIEZO Store — Dropshipping
 
-Site/loja de dropshipping da ZIEZO. Estrutura inicial completa e funcional,
+Site/loja de dropshipping da ZIEZO, com três departamentos —
+**Setup & Tech**, **Casa & Organização** e **Beleza & Autocuidado**
+(decisão e estratégia em [docs/NICHO-E-PRODUTOS.md](docs/NICHO-E-PRODUTOS.md)).
+Estrutura completa e funcional,
 sem dependências e sem etapa de build: é HTML + CSS + JavaScript puro,
 pronto para publicar em qualquer hospedagem estática (GitHub Pages,
 Cloudflare Pages, Netlify etc.).
@@ -27,10 +30,12 @@ python3 -m http.server 8000
 
 ## Como trocar os produtos
 
-Edite **apenas** `assets/js/products.js`. Cada produto tem nome, categoria,
-preço, preço antigo, avaliação, descrição e um campo `imagem` — quando você
-colocar a URL da foto real, ela substitui o visual provisório em gradiente.
-Os produtos atuais são exemplos.
+Edite **apenas** `assets/js/products.js`. Cada produto tem nome, categoria
+(o departamento), preço, preço antigo, descrição e um campo `imagem` —
+quando você colocar a URL da foto real, ela substitui o visual provisório
+em gradiente. A linha atual é o planejamento inicial: cada produto só vai
+à venda após a validação de fornecedor descrita em
+[docs/NICHO-E-PRODUTOS.md](docs/NICHO-E-PRODUTOS.md).
 
 ## Estrutura
 
@@ -40,6 +45,7 @@ index.html              página principal (todas as telas são rotas por hash)
 assets/css/styles.css   estilos
 assets/js/products.js   catálogo de produtos (edite aqui)
 assets/js/app.js        rotas, telas e carrinho
+docs/NICHO-E-PRODUTOS.md  decisão dos 3 departamentos, linha inicial e fornecedores
 docs/ROADMAP.md         próximos passos para virar loja de verdade
 ```
 
