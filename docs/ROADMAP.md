@@ -2,6 +2,13 @@
 
 Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 
+- [x] Redesign profissional do layout (2026-12-27): logo ZIEZO no
+      header/footer/favicon, busca em destaque, barra de departamentos,
+      hero com bento dos 3 departamentos, cards padrão marketplace
+      (preço, desconto dos dados, parcelamento 3x calculado), buybox na
+      página do produto, barra de progresso de frete grátis no carrinho
+      e checkout em etapas. Fotos reais seguem pendentes do pedido-teste.
+
 ## 1. Nicho e produtos reais
 - [x] Nichos definidos (2026-12-27): Setup & Tech, Casa & Organização e
       Beleza & Autocuidado — ver docs/NICHO-E-PRODUTOS.md

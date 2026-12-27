@@ -3,34 +3,52 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZIEZO Store — Loja online</title>
+  <title>ZIEZO Store — Setup, Casa e Beleza</title>
   <meta name="description" content="ZIEZO Store: Setup & Tech, Casa & Organização e Beleza & Autocuidado, com compra simples e entrega para todo o Brasil." />
-  <meta name="theme-color" content="#0b0b12" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b12'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <!-- Logo ZIEZO embutida (data URI) para o site funcionar em qualquer
+       hospedagem estática; arquivo-fonte em assets/img/logo-ziezo.jpg,
+       recorte otimizado em assets/img/logo-ziezo-mark.jpg. -->
+  <link rel="icon" type="image/png" href="data:image/png;base64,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" />
+  <link rel="apple-touch-icon" href="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAQDAwMDAgQDAwMEBAQFBgoGBgUFBgwICQcKDgwPDg4MDQ0PERYTDxAVEQ0NExoTFRcYGRkZDxIbHRsYHRYYGRj/2wBDAQQEBAYFBgsGBgsYEA0QGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBgYGBj/wAARCABgAGADASIAAhEBAxEB/8QAHQAAAgICAwEAAAAAAAAAAAAAAAgBCQIFAwQHBv/EAEEQAAEDAwIDAgkICAcAAAAAAAECAwQABREGBwghMRIiExYyQUJRUmGRFUNTVZSV0dIJFBczVnGB8DQ1YmNygqH/xAAUAQEAAAAAAAAAAAAAAAAAAAAA/8QAFBEBAAAAAAAAAAAAAAAAAAAAAP/aAAwDAQACEQMRAD8Ar/oorvR7PdpcZMiLbJj7SiQHG2FqScdeYGKDo0VsvF6+/Utw+zOfhWvUhaFFKkkEHBB8xoMaK7cW13Kc0pyHb5UhCT2VKaZUsA9cZArn8Xr79S3D7M5+FBraK2Xi/ffqW4fZnPwo8X779S3D7M5+FBraK2Xi/ffqW4fZnPwo8Xr99S3D7M5+FBraK55UKZBcDcyK/HWRkJebKCR68EVwUBTM8KHE3L2Z1INM6oedlaIuDwLyMdtVudUceHbHnT07aR1AyOY5rNWST2TnJBHSgvut8u23a0x7lbpEeXEkth5l9lQWh1ChkKSR1BB60u/E5wr6e3g0m/e9MQIds1vFQVx5KEhpE8D5h/HLJ9FZ5g4ycZpWuD3ipXt3dI222vpqlaSlOYhTnTn5KdUehP0CiefsHn0JqzZt1uQylxlSVoWApKknIIPMEHzigqC2E3n1Rw37xyYN8gzBZ3JH6pfrK8nsuIUgkeESk9HW+ePaGU+cGradOXyxar0rA1Fp6bHn2ycyl+NJZwUuIUORHq9RHUEEGlV40uGqNrrSMzdTScVLWqLVHLs9lpP+ZRkDJOB86gcwfSSCk9BSYbKcTm5Gx6lQLBKYuVidcLrtmuKSpntnqtsghTaj58cj5waC4/wTfsJ+AqPBNewn4CkU01+kKvup75btPWnZJ25Xma6mOzGiXckuuHoEgtch5znoMkmnfsj90k6ehv3qCxBuLjKVSIzD5fQ04R3kpcIT2wDy7WBmg7vgW/YT8BWn1PqDT+j9JztS6juEa22uA0XpMp7AShI/9JJwABzJIArs32+2jTenpt8v1wYt9thMqfkypCuyhpCRkkn+89Kqg4ouJ27b26oNnsi5EDRUB0mHDV3VTFjpIeHr9lHoj3k0Hz/EzvxI323SF0jQUwbFbUqi2uOpADpbKslx0j0lEA9nokYHXJPiVSTmooCiiigySrFPbwZcVfyU9B2h3HuQEFWGLHdpK/3BPSM6o+geiFHyT3TyIwiFZoUe3nPxoL9VpQ+0ptxIUlQ7KkqHUHqCKpE17omXD4htR6GsFvflSGb7IgQ4cZvtrXh5QQhKR1OMCnd4MuKpeomYW0m4twccvCAGrLdHj2jLQByjuq+kAHdUfKHI8wM++aB4ddHaK3w1Xuu64u7agvs56VHefaATbm3TlSGhk945IK+uMAY55D5DhX4Xrbsxp1GpNRtNTNcTmQH3hhSLe2rmWGj6/bX6RGBy6sXcLjBs9qkXG5S2IkKM0p56Q+sIQ0hIyVKUeQAHnrsLISjtDl/Kqv8Ai94ppW5t7k7d6KkPR9IwnymU8QW13R1Bx3geYaSQcJPlEdojoAGl4ruKOdvLqJzSulJD0TREF3KBzQu5uJPJ5wewPQQenU8yAFgUoqqVKJUSTzrGgKKKKAooooCuzCgyp9wZhQ4zsmS+sNNMtIK1uLJwEpSOZJOAAOtcbLDj7yGmm1uOLISlCBkqJ5AAec+6rMuELhPb29iRNytw4IVqx5vtwLe5zFrQoeUofTkH/oDjrk0G54SuFdjaWzt621rEZe1rLb7jKsLTamlD92k9C6R5Sh08keclqHn2o8ZbrziW220lSlqISEgDJJJ5AD11K1IYZKlKSlKRkknAAqt/i/4snNWSZ21221zUiwNqLN1usdePlBQPNptQ+ZBGCR5Z/wBPUGS2/wCKa17n8W0rbHR0OPK01Etr7pvKlK7cp9tSRlodA13iASMq68hjPlPGXwpKviJu7e29tBuaAX73ao6ecpIGTIaSPnBjvpHlDmOYOVr4M9ZW7R3F9p2Rd30MRLkh61qdWcJQt5GG8+4rCE/1q3kALTkjBz6+dBQQpKu0c1hT2cZnCmLQ9P3c23tuLesl692qOjlHUeapLSR6BPNaR5J7w5E4RVSSKDGiiigKzQntcgMmsKcTgn2t2wulyd3O3F1Vp4O2uV4K3WOdLabKXQAr9YdSsjIGe4OmQSegFB6vwccJydOx4W7G5VrPyy4A9Z7VIR/g0kcpDqT86eqUnyBzPePJ4gAOlfKp3J26SnHj5pn70Y/PWX7S9uv480z96MfnoMNxdDRdxtBy9JT7zeLVCmgIku2l5LLzrfpNdopOEq6EDmRypdJ36PTZORALMO66thv47r4mNudk/wDFTeCKY79pe3X8eaZ+9GPz0ftL26/jzTP3ox+egq24guFDWOxAb1FDnG/aXW4EC6sNFpyIsnupeQCezk9Fg4J9RwKbHg/4qW9xrYxtvr6ehGrYjXZhTXTj5VbSOh/30gcx6Y73UGmIvWrNqdUafmWG76q0ncbfNZUxJiPXFhSHW1DBBHb/AL61VTvvtcNj94WZmitUxZ9kffMyzXKBPQ6/GKFA+DWUKJS4glPe9IYPrFBcU400+wpt1CHELSUqSoAhQPIgg9etVmcX3Cg5t7Ok7lbe25S9JyHO3OgMgk2pxR8oD6BRPL2Dy6YphuHTjL0ZrrSUWybl3yBp7VsVPgnX5qgxGuAA5OoWe6lZ9JBxz5jkcD3+ZuBtfdLY7El600nJiSGy2409co60OoUMEEFWCCCQRQUbLGFkYxWNMPxS7J6Z241idQ7dajs920lcnT4ONDntvu2105PglBKiS317Kv6HmASvFAVOf5fCoooJyfd8KMn3fCoooJyfd8KMn3fCoooJyfd8KM1FFBOTRk+74VFFBOf5fCooooP/2Q==" />
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-  <div class="topbar">Frete grátis em pedidos acima de R$ 199 · Compra protegida · Troca fácil em até 7 dias</div>
+  <div class="topbar" aria-label="Benefícios da loja">
+    <div class="container topbar__inner">
+      <span><strong>Frete grátis</strong> em pedidos acima de R$ 199</span>
+      <span class="topbar__extra">Compra protegida</span>
+      <span class="topbar__extra">Troca fácil em até 7 dias</span>
+      <span class="topbar__extra">Pague no Pix, cartão ou boleto</span>
+    </div>
+  </div>
 
   <header class="header">
     <div class="container header__inner">
-      <a class="logo" href="#/" aria-label="ZIEZO Store — página inicial">ZIEZO<span>STORE</span></a>
+      <a class="brand" href="#/" aria-label="ZIEZO Store — página inicial">
+        <img class="brand__mark" src="data:image/jpeg;base64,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" alt="" width="44" height="44" />
+        <span class="brand__word">ZIEZO<small>STORE</small></span>
+      </a>
 
-      <nav class="nav" id="menu" aria-label="Navegação principal">
-        <a href="#/">Início</a>
-        <a href="#/catalogo">Catálogo</a>
-        <a href="#/sobre">Sobre</a>
-        <a href="#/contato">Contato</a>
-      </nav>
+      <form class="search" id="header-search" role="search">
+        <label class="sr-only" for="header-search-input">Buscar produtos</label>
+        <input id="header-search-input" name="q" type="search" autocomplete="off"
+               placeholder="Buscar produtos, marcas e muito mais…" />
+        <button type="submit" aria-label="Buscar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        </button>
+      </form>
 
       <div class="header__actions">
-        <a class="icon-btn" href="#/catalogo" aria-label="Buscar produtos">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        <a class="header__link" href="#/contato">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+          <span>Ajuda</span>
         </a>
-        <a class="icon-btn cart-btn" href="#/carrinho" aria-label="Abrir carrinho">
+        <a class="header__link cart-btn" href="#/carrinho" aria-label="Abrir carrinho">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2A2 2 0 0 0 9.4 17h8.9a2 2 0 0 0 2-1.6L22 7H6.1L5.7 5H3v-2Zm6 16a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 9 19Zm9 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 18 19Z" transform="translate(0 -1)"/></svg>
+          <span>Carrinho</span>
           <span class="cart-count" id="cart-count" hidden>0</span>
         </a>
         <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
@@ -38,24 +56,71 @@
         </button>
       </div>
     </div>
+
+    <nav class="catbar" id="menu" aria-label="Departamentos e navegação principal">
+      <div class="container catbar__inner">
+        <a href="#/">Início</a>
+        <a href="#/catalogo">Todos os produtos</a>
+        <a href="#/catalogo?cat=Setup%20%26%20Tech">🎮 Setup &amp; Tech</a>
+        <a href="#/catalogo?cat=Casa%20%26%20Organiza%C3%A7%C3%A3o">🏠 Casa &amp; Organização</a>
+        <a href="#/catalogo?cat=Beleza%20%26%20Autocuidado">✨ Beleza &amp; Autocuidado</a>
+        <span class="catbar__spacer"></span>
+        <a href="#/sobre">Sobre</a>
+        <a href="#/contato">Contato</a>
+        <a href="#/trocas">Trocas e devoluções</a>
+      </div>
+    </nav>
   </header>
 
   <main id="conteudo" class="main" tabindex="-1">
     <div id="app" aria-live="polite"></div>
   </main>
 
+  <section class="benefits-bar" aria-label="Vantagens de comprar na ZIEZO Store">
+    <div class="container benefits-bar__grid">
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">🚚</span>
+        <div><strong>Frete grátis acima de R$ 199</strong><p>Entrega para todo o Brasil, com rastreio.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">🛡️</span>
+        <div><strong>Compra protegida</strong><p>Pix, cartão ou boleto, com confirmação do pedido.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">↩️</span>
+        <div><strong>Troca fácil em 7 dias</strong><p>Arrependeu? Devolva em até 7 dias após receber.</p></div>
+      </div>
+      <div class="benefit">
+        <span class="benefit__icon" aria-hidden="true">💳</span>
+        <div><strong>Parcele sem juros</strong><p>Em até 3x no cartão, sem apertar o bolso.</p></div>
+      </div>
+    </div>
+  </section>
+
   <footer class="footer">
     <div class="container footer__grid">
-      <div>
-        <a class="logo logo--footer" href="#/">ZIEZO<span>STORE</span></a>
+      <div class="footer__brand">
+        <a class="brand" href="#/" aria-label="ZIEZO Store — página inicial">
+          <img class="brand__mark" src="data:image/jpeg;base64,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" alt="" width="44" height="44" loading="lazy" />
+          <span class="brand__word">ZIEZO<small>STORE</small></span>
+        </a>
         <p>Produtos selecionados, compra simples e suporte em português.</p>
         <p class="footer__note">Loja em construção — linha inicial de produtos, em validação com fornecedores.</p>
+        <div class="pay-badges" aria-label="Formas de pagamento">
+          <span>Pix</span><span>Cartão de crédito</span><span>Boleto</span>
+        </div>
       </div>
       <nav aria-label="Loja">
         <h3>Loja</h3>
         <a href="#/catalogo">Catálogo</a>
         <a href="#/carrinho">Carrinho</a>
         <a href="#/checkout">Finalizar compra</a>
+      </nav>
+      <nav aria-label="Departamentos">
+        <h3>Departamentos</h3>
+        <a href="#/catalogo?cat=Setup%20%26%20Tech">Setup &amp; Tech</a>
+        <a href="#/catalogo?cat=Casa%20%26%20Organiza%C3%A7%C3%A3o">Casa &amp; Organização</a>
+        <a href="#/catalogo?cat=Beleza%20%26%20Autocuidado">Beleza &amp; Autocuidado</a>
       </nav>
       <nav aria-label="Ajuda">
         <h3>Ajuda</h3>
@@ -65,6 +130,7 @@
       </nav>
       <div>
         <h3>Receba ofertas</h3>
+        <p class="footer__note">Novidades e promoções direto no seu e-mail.</p>
         <form class="newsletter" id="newsletter-form">
           <label class="sr-only" for="newsletter-email">Seu e-mail</label>
           <input id="newsletter-email" type="email" placeholder="Seu e-mail" required autocomplete="email" />
@@ -75,7 +141,7 @@
     </div>
     <div class="container footer__bottom">
       <span>© <span id="ano"></span> ZIEZO Store. Todos os direitos reservados.</span>
-      <span>Pix · Cartão de crédito · Boleto</span>
+      <span>Feito no Brasil · Atendimento em português</span>
     </div>
   </footer>
 
