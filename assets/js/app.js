@@ -17,39 +17,33 @@
   var toastEl = document.getElementById("toast");
   var toastTimer = null;
 
-  /* Ícones provisórios por produto (substituídos pela foto real quando
+  /* Ícones de linha provisórios (substituídos pela foto real quando
      o campo `imagem` for preenchido após o pedido-teste). */
+  function lineIcon(paths) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
+  }
   var PRODUCT_ICONS = {
-    "light-bar-monitor": "💡",
-    "fita-led-rgb": "🌈",
-    "suporte-headset": "🎧",
-    "kit-organizador-cabos": "🔌",
-    "luminaria-sensor-kit3": "🔆",
-    "escova-limpeza-eletrica": "🧽",
-    "organizador-giratorio": "🍳",
-    "organizador-gavetas-kit": "🗄️",
-    "kit-espelho-necessaire": "🪞",
-    "espelho-led-portatil": "✨",
-    "escova-facial-eletrica": "🧴",
-    "necessaire-organizadora": "👝",
+    "light-bar-monitor": lineIcon('<rect x="3" y="5" width="18" height="3" rx="1"/><path d="M12 11v3M8 21h8M12 14v7"/>'),
+    "fita-led-rgb": lineIcon('<path d="M4 17c4-8 12-8 16 0"/><circle cx="6" cy="14.5" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="18" cy="14.5" r="1"/>'),
+    "suporte-headset": lineIcon('<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="7" rx="1.5"/><rect x="17" y="14" width="4" height="7" rx="1.5"/>'),
+    "kit-organizador-cabos": lineIcon('<path d="M4 6h10a4 4 0 0 1 0 8H8a4 4 0 0 0 0 8h12"/><circle cx="4" cy="6" r="1.6"/><circle cx="20" cy="22" r="0.1"/>'),
+    "luminaria-sensor-kit3": lineIcon('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3Z"/>'),
+    "escova-limpeza-eletrica": lineIcon('<rect x="9" y="3" width="6" height="9" rx="2"/><path d="M12 12v3M7 21l1.5-6M12 21v-6M17 21l-1.5-6"/>'),
+    "organizador-giratorio": lineIcon('<ellipse cx="12" cy="7" rx="8" ry="2.5"/><ellipse cx="12" cy="17" rx="8" ry="2.5"/><path d="M12 4.5v15"/>'),
+    "organizador-gavetas-kit": lineIcon('<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M3 12h18M12 5v14M9 8.5h6M9 15.5h6"/>'),
+    "kit-espelho-necessaire": lineIcon('<circle cx="10" cy="10" r="6"/><path d="M10 16v5M6 21h8M17 4l.8 2L20 6.8 17.8 7.6 17 9.6 16.2 7.6 14 6.8l2.2-.8Z"/>'),
+    "espelho-led-portatil": lineIcon('<circle cx="12" cy="10" r="6.5"/><circle cx="12" cy="10" r="3.5"/><path d="M12 16.5V21M8 21h8"/>'),
+    "escova-facial-eletrica": lineIcon('<ellipse cx="12" cy="8" rx="5" ry="5.5"/><path d="M12 13.5V21M9.5 6.5h.01M14.5 6.5h.01M12 9.5h.01"/>'),
+    "necessaire-organizadora": lineIcon('<path d="M4 9a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="M4 12h16M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7"/>'),
   };
+  var ICON_PACKAGE = lineIcon('<path d="M12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/>');
+  var ICON_SEARCH = lineIcon('<circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/>');
+  var ICON_CART = lineIcon('<path d="M3 4h2l2.4 11h10.4l2-8H7"/><circle cx="10" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/>');
 
   var DEPT_META = {
-    "Setup & Tech": {
-      icon: "🎮",
-      tagline: "Setup bonito, mesa limpa e luz na medida para jogar e trabalhar.",
-      gradient: ["#1e1b4b", "#6d28d9"],
-    },
-    "Casa & Organização": {
-      icon: "🏠",
-      tagline: "Casa prática: limpeza sem esforço e cada coisa no seu lugar.",
-      gradient: ["#7c2d12", "#ea580c"],
-    },
-    "Beleza & Autocuidado": {
-      icon: "✨",
-      tagline: "Autocuidado em casa ou na viagem, sem complicação.",
-      gradient: ["#500724", "#db2777"],
-    },
+    "Setup & Tech": { tagline: "Iluminação, suporte e organização para a mesa do PC." },
+    "Casa & Organização": { tagline: "Limpeza e organização para cozinha, banheiro e quartos." },
+    "Beleza & Autocuidado": { tagline: "Espelhos, escovas faciais e nécessaires de viagem." },
   };
 
   /* ---------- utilidades ---------- */
@@ -138,7 +132,7 @@
     else cart.push({ id: id, qtd: qtd || 1 });
     saveCart(cart);
     var p = byId(id);
-    toast("✓ " + (p ? p.nome : "Produto") + " adicionado ao carrinho.");
+    toast( (p ? p.nome : "Produto") + " adicionado ao carrinho.");
   }
 
   function setQty(id, qtd) {
@@ -155,12 +149,9 @@
     if (p.imagem) {
       return '<img class="product-img" src="' + esc(p.imagem) + '" alt="' + esc(p.nome) + '" loading="lazy" />';
     }
-    var g = p.gradiente || ["#6366f1", "#06b6d4"];
-    var icon = PRODUCT_ICONS[p.id] || "🛍️";
+    var icon = PRODUCT_ICONS[p.id] || ICON_PACKAGE;
     return (
-      '<div class="product-visual' + (large ? " product-visual--large" : "") + '" aria-hidden="true" ' +
-      'style="background:radial-gradient(120% 120% at 20% 10%, rgba(255,255,255,.35), transparent 55%),' +
-      "linear-gradient(135deg," + esc(g[0]) + "," + esc(g[1]) + ')">' +
+      '<div class="product-visual' + (large ? " product-visual--large" : "") + '" aria-hidden="true">' +
       '<span class="product-visual__icon">' + icon + "</span>" +
       '<span class="product-visual__tag">Foto em breve</span></div>'
     );
@@ -194,7 +185,6 @@
       '<article class="card">' +
       '<a class="card__media" href="#/produto/' + esc(p.slug) + '" aria-label="' + esc(p.nome) + '">' +
       productVisual(p) +
-      (off ? '<span class="card__badge">-' + off + "%</span>" : "") +
       "</a>" +
       '<div class="card__body">' +
       '<h3 class="card__title"><a class="card__link" href="#/produto/' + esc(p.slug) + '">' + esc(p.nome) + "</a></h3>" +
@@ -203,7 +193,7 @@
       (p.preco >= FREE_SHIPPING
         ? '<p class="card__ship">Frete grátis</p>'
         : '<p class="card__ship card__ship--muted">Frete grátis em pedidos acima de R$ 199</p>') +
-      '<button class="btn btn--primary btn--block card__add" type="button" data-add="' + esc(p.id) + '">Adicionar ao carrinho</button>' +
+      '<button class="btn btn--primary btn--block card__add" type="button" data-add="' + esc(p.id) + '">Adicionar</button>' +
       "</div></article>"
     );
   }
@@ -218,7 +208,7 @@
 
   function emptyState(title, text, ctaHref, ctaLabel) {
     return (
-      '<section class="container empty"><div class="empty__icon" aria-hidden="true">🛒</div><h1>' +
+      '<section class="container empty"><div class="empty__icon" aria-hidden="true">' + ICON_CART + "</div><h1>" +
       esc(title) + "</h1><p>" + esc(text) + "</p>" +
       (ctaHref ? '<a class="btn btn--primary btn--lg" href="' + ctaHref + '">' + esc(ctaLabel) + "</a>" : "") +
       "</section>"
@@ -227,18 +217,14 @@
 
   /* ---------- páginas ---------- */
 
-  function deptCard(cat, featured) {
-    var meta = DEPT_META[cat] || { icon: "🛍️", tagline: "", gradient: ["#111827", "#374151"] };
+  function deptCard(cat) {
+    var meta = DEPT_META[cat] || { tagline: "" };
     var count = PRODUCTS.filter(function (p) { return p.categoria === cat; }).length;
     return (
-      '<a class="dept-card' + (featured ? " dept-card--featured" : "") +
-      '" href="#/catalogo?cat=' + encodeURIComponent(cat) + '" ' +
-      'style="background:radial-gradient(130% 130% at 85% 0%, rgba(255,255,255,.28), transparent 55%),' +
-      "linear-gradient(135deg," + meta.gradient[0] + "," + meta.gradient[1] + ')">' +
-      '<span class="dept-card__icon" aria-hidden="true">' + meta.icon + "</span>" +
+      '<a class="dept-card" href="#/catalogo?cat=' + encodeURIComponent(cat) + '">' +
       "<strong>" + esc(cat) + "</strong>" +
       "<span>" + esc(meta.tagline) + "</span>" +
-      '<small>' + count + (count === 1 ? " produto" : " produtos") + " · Comprar agora →</small></a>"
+      "<small>" + count + (count === 1 ? " produto" : " produtos") + "</small></a>"
     );
   }
 
@@ -248,33 +234,26 @@
 
     var deptSections = cats.map(function (cat) {
       var items = PRODUCTS.filter(function (p) { return p.categoria === cat; });
-      var meta = DEPT_META[cat] || { icon: "" };
       return (
         '<section class="container section">' +
-        sectionHead(meta.icon + " " + cat, "#/catalogo?cat=" + encodeURIComponent(cat)) +
+        sectionHead(cat, "#/catalogo?cat=" + encodeURIComponent(cat)) +
         '<div class="grid">' + items.map(productCard).join("") + "</div></section>"
       );
     }).join("");
 
     return (
-      '<section class="hero"><div class="container hero__grid">' +
-      '<div class="hero__copy">' +
-      '<p class="hero__kicker"><img src="data:image/jpeg;base64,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" alt="" width="22" height="22" /> ZIEZO Store</p>' +
-      "<h1>Produtos que resolvem,<br />preço que cabe no bolso.</h1>" +
-      "<p>Setup &amp; Tech, Casa &amp; Organização e Beleza &amp; Autocuidado — seleção enxuta, compra simples e entrega para todo o Brasil.</p>" +
-      '<div class="hero__cta"><a class="btn btn--light btn--lg" href="#/catalogo">Ver catálogo</a>' +
-      '<a class="btn btn--outline-light btn--lg" href="#/sobre">Conhecer a ZIEZO</a></div>' +
-      '<ul class="hero__chips">' +
-      "<li>🚚 Frete grátis acima de R$ 199</li>" +
-      "<li>💳 Até 3x sem juros</li>" +
-      "<li>↩️ Troca em até 7 dias</li></ul>" +
-      "</div>" +
-      '<div class="hero__bento" aria-label="Departamentos em destaque">' +
-      cats.map(function (cat, i) { return deptCard(cat, i === 0); }).join("") +
-      "</div></div></section>" +
+      '<section class="banner"><div class="container banner__inner">' +
+      "<div><h1>Setup, casa e autocuidado em um só lugar</h1>" +
+      "<p>12 produtos selecionados em três departamentos, com envio para todo o Brasil e frete grátis em pedidos acima de R$ 199.</p></div>" +
+      '<a class="btn btn--primary btn--lg" href="#/catalogo">Ver produtos</a>' +
+      "</div></section>" +
 
       '<section class="container section">' +
-      sectionHead("🔥 Destaques da loja", "#/catalogo") +
+      sectionHead("Departamentos") +
+      '<div class="dept-grid">' + cats.map(deptCard).join("") + "</div></section>" +
+
+      '<section class="container section">' +
+      sectionHead("Destaques", "#/catalogo") +
       '<div class="grid">' + destaques.map(productCard).join("") + "</div></section>" +
 
       deptSections
@@ -305,10 +284,9 @@
 
     var chips = ['<a class="chip' + (!cat ? " chip--active" : "") + '" href="#/catalogo">Todos</a>'].concat(
       categories().map(function (c) {
-        var meta = DEPT_META[c] || { icon: "" };
         return (
           '<a class="chip' + (c === cat ? " chip--active" : "") + '" href="#/catalogo?cat=' +
-          encodeURIComponent(c) + '">' + meta.icon + " " + esc(c) + "</a>"
+          encodeURIComponent(c) + '">' + esc(c) + "</a>"
         );
       })
     ).join("");
@@ -333,7 +311,7 @@
       '<p class="result-count">' + list.length + (list.length === 1 ? " produto encontrado" : " produtos encontrados") + "</p>" +
       (list.length
         ? '<div class="grid">' + list.map(productCard).join("") + "</div>"
-        : '<div class="empty"><div class="empty__icon" aria-hidden="true">🔎</div><h2>Nenhum produto encontrado</h2><p>Tente outra busca ou limpe os filtros.</p>' +
+        : '<div class="empty"><div class="empty__icon" aria-hidden="true">' + ICON_SEARCH + '</div><h2>Nenhum produto encontrado</h2><p>Tente outra busca ou limpe os filtros.</p>' +
           '<a class="btn btn--primary" href="#/catalogo">Limpar filtros</a></div>') +
       "</section>"
     );
@@ -346,7 +324,6 @@
     var relacionados = PRODUCTS.filter(function (x) {
       return x.categoria === p.categoria && x.id !== p.id;
     }).slice(0, 4);
-    var meta = DEPT_META[p.categoria] || { icon: "" };
 
     return (
       '<section class="container section">' +
@@ -356,34 +333,34 @@
       '<div class="product__media">' + productVisual(p, true) +
       '<p class="product__media-note">Imagem ilustrativa — foto real do produto em breve.</p></div>' +
       '<div class="product__info">' +
-      '<p class="card__cat">' + meta.icon + " " + esc(p.categoria) + "</p>" +
+      '<p class="card__cat">' + esc(p.categoria) + "</p>" +
       "<h1>" + esc(p.nome) + "</h1>" +
       ratingHtml(p) +
       '<p class="product__desc">' + esc(p.descricao) + "</p>" +
       '<ul class="product__perks">' +
-      "<li>🚚 Entrega para todo o Brasil, com rastreio</li>" +
-      "<li>↩️ Troca ou devolução em até 7 dias após o recebimento</li>" +
-      "<li>🛡️ Compra protegida do pedido à entrega</li>" +
+      "<li>Entrega para todo o Brasil, com rastreio</li>" +
+      "<li>Troca ou devolução em até 7 dias após o recebimento</li>" +
+      "<li>Compra protegida do pedido à entrega</li>" +
       "</ul>" +
       "</div>" +
       '<aside class="buybox" aria-label="Comprar ' + esc(p.nome) + '">' +
       priceHtml(p, true) +
       '<p class="buybox__pay">Pix, cartão de crédito ou boleto</p>' +
       (p.preco >= FREE_SHIPPING
-        ? '<p class="buybox__ship">🚚 <strong>Frete grátis</strong> neste produto</p>'
-        : '<p class="buybox__ship">🚚 Frete calculado no checkout<br /><span>Grátis em pedidos acima de R$ 199</span></p>') +
+        ? '<p class="buybox__ship"><strong>Frete grátis</strong> neste produto</p>'
+        : '<p class="buybox__ship">Frete calculado no checkout<br /><span>Grátis em pedidos acima de R$ 199</span></p>') +
       '<label class="qty">Quantidade' +
       '<span class="qty__controls">' +
       '<button type="button" data-qty="-1" aria-label="Diminuir quantidade">−</button>' +
       '<input id="buy-qty" type="number" value="1" min="1" max="99" inputmode="numeric" />' +
       '<button type="button" data-qty="1" aria-label="Aumentar quantidade">+</button>' +
       "</span></label>" +
-      '<button class="btn btn--dark btn--lg btn--block" type="button" data-buy-now="' + esc(p.id) + '">Comprar agora</button>' +
-      '<button class="btn btn--primary btn--lg btn--block" type="button" data-add="' + esc(p.id) + '" data-from-qty="1">Adicionar ao carrinho</button>' +
-      '<p class="buybox__note">🔒 Pagamento em ambiente seguro</p>' +
+      '<button class="btn btn--primary btn--lg btn--block" type="button" data-buy-now="' + esc(p.id) + '">Comprar agora</button>' +
+      '<button class="btn btn--primary btn--lg btn--block" type="button" data-add="' + esc(p.id) + '" data-from-qty="1">Adicionar</button>' +
+      '<p class="buybox__note">Pagamento via Pix, cartão ou boleto</p>' +
       "</aside></div>" +
       (relacionados.length
-        ? '<div class="related">' + sectionHead("Você também pode gostar", "#/catalogo?cat=" + encodeURIComponent(p.categoria)) +
+        ? '<div class="related">' + sectionHead("Produtos relacionados", "#/catalogo?cat=" + encodeURIComponent(p.categoria)) +
           '<div class="grid">' + relacionados.map(productCard).join("") + "</div></div>"
         : "") +
       "</section>"
@@ -418,21 +395,21 @@
       '<aside class="summary"><h2>Resumo do pedido</h2>' +
       '<div class="summary__line"><span>Produtos (' + cartCount(cart) + ")</span><strong>" + money(subtotal) + "</strong></div>" +
       '<div class="summary__line"><span>Frete</span><span>' +
-      (missing <= 0 ? '<strong class="summary__free-ok">Grátis 🎉</strong>' : "Calculado no checkout") + "</span></div>" +
+      (missing <= 0 ? '<strong class="summary__free-ok">Grátis</strong>' : "Calculado no checkout") + "</span></div>" +
       '<div class="ship-progress" role="progressbar" aria-valuemin="0" aria-valuemax="' + FREE_SHIPPING +
       '" aria-valuenow="' + Math.min(FREE_SHIPPING, Math.round(subtotal)) + '" aria-label="Progresso para frete grátis">' +
       '<span style="width:' + pct + '%"></span></div>' +
       (missing > 0
         ? '<p class="summary__free">Faltam <strong>' + money(missing) +
           "</strong> para você ganhar <strong>frete grátis</strong>.</p>"
-        : '<p class="summary__free">Você ganhou <strong>frete grátis</strong> neste pedido. 🎉</p>') +
+        : '<p class="summary__free">Você ganhou <strong>frete grátis</strong> neste pedido.</p>') +
       '<div class="summary__line summary__line--total"><span>Total</span><strong>' + money(subtotal) + "</strong></div>" +
       '<p class="summary__install">ou em até 3x de ' + money(subtotal / 3) + " sem juros no cartão</p>" +
       (showCheckoutBtn
         ? '<a class="btn btn--primary btn--block btn--lg" href="#/checkout">Finalizar compra</a>' +
           '<a class="btn btn--ghost btn--block" href="#/catalogo">Continuar comprando</a>'
         : "") +
-      '<p class="summary__secure">🔒 Compra protegida · Troca em até 7 dias</p>' +
+      '<p class="summary__secure">Compra protegida · Troca em até 7 dias</p>' +
       "</aside>"
     );
   }
@@ -443,7 +420,7 @@
       '<ol class="steps" aria-label="Etapas da compra">' +
       steps.map(function (label, i) {
         var state = i < current ? " steps__item--done" : i === current ? " steps__item--current" : "";
-        return '<li class="steps__item' + state + '"><span>' + (i < current ? "✓" : i + 1) + "</span>" + label + "</li>";
+        return '<li class="steps__item' + state + '"><span>' + (i + 1) + "</span>" + label + "</li>";
       }).join("") +
       "</ol>"
     );
@@ -452,7 +429,7 @@
   function viewCart() {
     var cart = loadCart();
     if (!cart.length) {
-      return emptyState("Seu carrinho está vazio", "Que tal dar uma olhada nos destaques da loja?", "#/catalogo", "Ver catálogo");
+      return emptyState("Seu carrinho está vazio", "Veja os produtos em destaque e adicione o que precisar.", "#/catalogo", "Ver catálogo");
     }
     return (
       '<section class="container section"><h1 class="section__title">Carrinho</h1>' + stepsHtml(0) +
@@ -470,27 +447,27 @@
       '<section class="container section"><h1 class="section__title">Finalizar compra</h1>' + stepsHtml(1) +
       '<div class="checkout-grid">' +
       '<form class="form" id="checkout-form" novalidate>' +
-      '<fieldset class="form__card"><legend>👤 Seus dados</legend>' +
+      '<fieldset class="form__card"><legend>Seus dados</legend>' +
       '<label>Nome completo<input name="nome" required autocomplete="name" /></label>' +
       '<div class="form__row">' +
       '<label>E-mail<input name="email" type="email" required autocomplete="email" /></label>' +
       '<label>WhatsApp<input name="telefone" type="tel" required autocomplete="tel" placeholder="(11) 99999-9999" /></label>' +
       "</div></fieldset>" +
-      '<fieldset class="form__card"><legend>🚚 Entrega</legend>' +
+      '<fieldset class="form__card"><legend>Entrega</legend>' +
       '<label>CEP<input name="cep" required inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" /></label>' +
       '<label>Endereço<input name="endereco" required autocomplete="street-address" placeholder="Rua, número e complemento" /></label>' +
       '<div class="form__row">' +
       '<label>Cidade<input name="cidade" required autocomplete="address-level2" /></label>' +
       '<label>UF<input name="uf" required maxlength="2" autocomplete="address-level1" placeholder="SP" /></label>' +
       "</div></fieldset>" +
-      '<fieldset class="form__card"><legend>💳 Pagamento</legend>' +
+      '<fieldset class="form__card"><legend>Pagamento</legend>' +
       '<label class="pay-option"><input type="radio" name="pagamento" value="pix" checked />' +
       "<span><strong>Pix</strong><small>Aprovação imediata</small></span></label>" +
       '<label class="pay-option"><input type="radio" name="pagamento" value="cartao" />' +
       "<span><strong>Cartão de crédito</strong><small>Em até 3x sem juros</small></span></label>" +
       '<label class="pay-option"><input type="radio" name="pagamento" value="boleto" />' +
       "<span><strong>Boleto bancário</strong><small>Compensação em 1–2 dias úteis</small></span></label>" +
-      '<p class="form__note">⚠️ Versão de demonstração: o gateway de pagamento ainda não está conectado e <strong>nenhum valor é cobrado</strong>. ' +
+      '<p class="form__note">Versão de demonstração: o gateway de pagamento ainda não está conectado e <strong>nenhum valor é cobrado</strong>. ' +
       "O parcelamento exibido é apenas o cálculo do preço em 3x.</p>" +
       "</fieldset>" +
       '<p class="form__error" id="checkout-error" role="alert" hidden></p>' +
@@ -529,7 +506,7 @@
     else if (path === "/checkout") html = viewCheckout();
     else if (path === "/sobre") {
       html = viewSimple("Sobre a ZIEZO", [
-        "A ZIEZO Store nasceu para simplificar a compra online: produtos úteis, preço justo e atendimento em português, sem letra miúda. São três departamentos — Setup &amp; Tech, Casa &amp; Organização e Beleza &amp; Autocuidado.",
+        "A ZIEZO Store vende produtos de setup, casa e autocuidado com preço fechado, envio para todo o Brasil e atendimento em português. São três departamentos — Setup &amp; Tech, Casa &amp; Organização e Beleza &amp; Autocuidado.",
         "Trabalhamos com fornecedores parceiros e acompanhamos cada pedido até a entrega, para você comprar com tranquilidade.",
       ]);
     } else if (path === "/contato") {
@@ -599,8 +576,8 @@
         } catch (e) { /* demonstração sem persistência */ }
         saveCart([]);
         app.innerHTML =
-          '<section class="container empty"><div class="empty__icon" aria-hidden="true">🎉</div>' +
-          "<h1>Pedido " + esc(order.codigo) + " registrado ✓</h1>" +
+          '<section class="container empty"><div class="empty__icon" aria-hidden="true">' + ICON_PACKAGE + "</div>" +
+          "<h1>Pedido " + esc(order.codigo) + " registrado</h1>" +
           "<p>Obrigado, " + esc(order.nome.split(" ")[0]) + "! Total de <strong>" + money(order.total) +
           "</strong> via " + esc(order.pagamento) + ".</p>" +
           "<p>Esta é a versão de demonstração: nenhum valor foi cobrado. " +

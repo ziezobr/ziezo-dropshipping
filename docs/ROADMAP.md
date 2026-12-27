@@ -39,3 +39,5 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 - [ ] Perfis da loja nas redes sociais
 - [ ] Primeiros anúncios e testes de produto
 - [ ] Página de rastreio do pedido para o cliente
+
+- 2026-12-27: layout refeito em padrão profissional de marketplace (fundo claro, neutros, um acento azul, sem gradiente/emoji/glow), com componentes adaptados do 21st.dev ecommerce (Product Card Aspect Ratio, Product List 01, Ecommerce Category Page, Shop by Category Grid, Product Detail Page, Shipping Info Cards). Feedback do Henzo sobre o redesign anterior: "tá muito (IA), faça profissional".

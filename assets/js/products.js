@@ -24,7 +24,7 @@ window.ZIEZO_PRODUCTS = [
     gradiente: ["#6366f1", "#06b6d4"],
     imagem: "",
     descricao:
-      "Barra de luz que encaixa no topo do monitor e ilumina a mesa sem reflexo na tela. Temperatura de cor ajustável para jogar, trabalhar e gravar com o setup bonito na câmera.",
+      "Barra de luz que encaixa no topo do monitor e ilumina a mesa sem reflexo na tela. Temperatura de cor ajustável para jogar, trabalhar e gravar sem forçar a vista.",
   },
   {
     id: "fita-led-rgb",
@@ -69,7 +69,7 @@ window.ZIEZO_PRODUCTS = [
     gradiente: ["#0ea5e9", "#22c55e"],
     imagem: "",
     descricao:
-      "Canaleta, clips adesivos e abraçadeiras reutilizáveis para esconder os cabos do PC, monitor e carregadores. Setup limpo em uma tarde.",
+      "Canaleta, clips adesivos e abraçadeiras reutilizáveis para esconder os cabos do PC, monitor e carregadores. Mesa organizada sem obra e sem ferramentas.",
   },
 
   /* ---------------- Casa & Organização ---------------- */
@@ -101,7 +101,7 @@ window.ZIEZO_PRODUCTS = [
     gradiente: ["#06b6d4", "#3b82f6"],
     imagem: "",
     descricao:
-      "Limpeza pesada sem esfregar na mão: banheiro, rejunte, fogão e pia com 5 cabeças intercambiáveis e bateria recarregável. O antes/depois que vende sozinho.",
+      "Limpeza pesada sem esfregar na mão: banheiro, rejunte, fogão e pia com 5 cabeças intercambiáveis e bateria recarregável.",
   },
   {
     id: "organizador-giratorio",
