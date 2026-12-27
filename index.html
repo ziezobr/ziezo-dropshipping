@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZIEZO Store — Loja online</title>
+  <meta name="description" content="ZIEZO Store: produtos selecionados com compra simples, segura e entrega para todo o Brasil." />
+  <meta name="theme-color" content="#0b0b12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0b12'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='36' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EZ%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <div class="topbar">Frete calculado no checkout · Compra protegida · Troca fácil em até 7 dias</div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="#/" aria-label="ZIEZO Store — página inicial">ZIEZO<span>STORE</span></a>
+
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <a href="#/">Início</a>
+        <a href="#/catalogo">Catálogo</a>
+        <a href="#/sobre">Sobre</a>
+        <a href="#/contato">Contato</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="icon-btn" href="#/catalogo" aria-label="Buscar produtos">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.5l4.7 4.7 1.4-1.4-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        </a>
+        <a class="icon-btn cart-btn" href="#/carrinho" aria-label="Abrir carrinho">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h2l2.4 12.2A2 2 0 0 0 9.4 17h8.9a2 2 0 0 0 2-1.6L22 7H6.1L5.7 5H3v-2Zm6 16a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 9 19Zm9 0a1.8 1.8 0 1 0 0 3.6A1.8 1.8 0 0 0 18 19Z" transform="translate(0 -1)"/></svg>
+          <span class="cart-count" id="cart-count" hidden>0</span>
+        </a>
+        <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3V6Zm0 5h18v2H3v-2Zm0 5h18v2H3v-2Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo" class="main" tabindex="-1">
+    <div id="app" aria-live="polite"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a class="logo logo--footer" href="#/">ZIEZO<span>STORE</span></a>
+        <p>Produtos selecionados, compra simples e suporte em português.</p>
+        <p class="footer__note">Loja em construção — os produtos exibidos são exemplos editáveis.</p>
+      </div>
+      <nav aria-label="Loja">
+        <h3>Loja</h3>
+        <a href="#/catalogo">Catálogo</a>
+        <a href="#/carrinho">Carrinho</a>
+        <a href="#/checkout">Finalizar compra</a>
+      </nav>
+      <nav aria-label="Ajuda">
+        <h3>Ajuda</h3>
+        <a href="#/sobre">Sobre a ZIEZO</a>
+        <a href="#/contato">Contato</a>
+        <a href="#/trocas">Trocas e devoluções</a>
+      </nav>
+      <div>
+        <h3>Receba ofertas</h3>
+        <form class="newsletter" id="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Seu e-mail</label>
+          <input id="newsletter-email" type="email" placeholder="Seu e-mail" required autocomplete="email" />
+          <button type="submit">Assinar</button>
+        </form>
+        <p class="newsletter__msg" id="newsletter-msg" role="status"></p>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="ano"></span> ZIEZO Store. Todos os direitos reservados.</span>
+      <span>Pix · Cartão de crédito · Boleto</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
