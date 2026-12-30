@@ -22,8 +22,9 @@
   var lastPath = null;
 
   /* Ícones de linha (grade 24, traço currentColor) — sistema único.
-     Placeholder provisório, substituído pela foto real quando o campo
-     `imagem` for preenchido após o pedido-teste. */
+     Placeholder de fallback quando o produto não tem imagem ou ela falha;
+     hoje o campo `imagem` traz imagem ilustrativa gerada, a trocar pela
+     foto real do fornecedor após o pedido-teste. */
   function lineIcon(paths) {
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + "</svg>";
   }
@@ -233,15 +234,22 @@
   /* ---------- componentes ---------- */
 
   function productVisual(p, large) {
-    if (p.imagem) {
-      return '<img class="product-img" src="' + esc(p.imagem) + '" alt="' + esc(p.nome) +
-        '" loading="' + (large ? "eager" : "lazy") + '" decoding="async" width="800" height="800" />';
-    }
     var icon = PRODUCT_ICONS[p.id] || ICON_PACKAGE;
-    return (
+    var placeholder =
       '<div class="product-visual' + (large ? " product-visual--large" : "") + '" aria-hidden="true">' +
       '<span class="product-visual__icon">' + icon + "</span>" +
-      '<span class="product-visual__tag">Foto em breve</span></div>'
+      '<span class="product-visual__tag">Foto em breve</span></div>';
+    if (!p.imagem) return placeholder;
+    /* Imagem ilustrativa sobre branco; se falhar, volta o placeholder. */
+    return (
+      '<span class="product-media">' +
+      '<img class="product-img" src="' + esc(p.imagem) + '" alt="' + esc(p.nome) +
+      ' — imagem ilustrativa" loading="' + (large ? "eager" : "lazy") + '"' +
+      (large ? ' fetchpriority="high"' : "") +
+      ' decoding="async" width="900" height="900" ' +
+      'onerror="this.classList.add(\'is-broken\')" />' +
+      placeholder +
+      "</span>"
     );
   }
 
@@ -451,7 +459,7 @@
       esc(p.categoria) + "</a> / <span>" + esc(p.nome) + "</span></p>" +
       '<div class="product">' +
       '<div class="product__media">' + productVisual(p, true) +
-      (p.imagem ? "" : '<p class="product__media-note">Imagem ilustrativa. Foto real do produto em breve.</p>') + "</div>" +
+      '<p class="product__media-note">Imagem ilustrativa. O produto enviado pode ter pequenas variações de acabamento.</p></div>' +
       '<div class="product__info">' +
       '<p class="card__cat">' + esc(p.categoria) + "</p>" +
       '<h1 tabindex="-1">' + esc(p.nome) + "</h1>" +

@@ -16,7 +16,13 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 - [x] Levantamento público de custos/concorrência dos 12 produtos
       (docs/VALIDACAO-FORNECEDORES.md) e ajustes de versão/preço/kit
 - [ ] Cotar custo real nas plataformas (depende de CNPJ/MEI) ou lote-teste no atacado
-- [ ] Pedido-teste e foto real de cada produto aprovado
+- [x] Imagens ilustrativas dos 12 produtos no ar (2026-12-29): geradas,
+      fundo branco, WebP 900x900 otimizadas (9–84 KB) em
+      assets/img/products/, exibidas em card/produto/carrinho com nota
+      "Imagem ilustrativa" na página do produto e fallback de ícone se a
+      imagem falhar. Não são foto do produto real.
+- [ ] Pedido-teste e foto real do fornecedor de cada produto aprovado
+      (obrigatório antes de vender: trocar as ilustrativas)
 - [ ] Fechar margem e preço final de cada produto
 
 ## 2. Pagamento
@@ -36,8 +42,9 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
 - [ ] CNPJ/MEI e emissão de nota, conforme o volume
 
 ## 4. Publicação e domínio
-- [ ] Publicar (GitHub Pages ou Cloudflare Pages)
-- [ ] Apontar o domínio (ex.: loja.ziezo.com.br)
+- [x] Publicar para teste no GitHub Pages (2026-12-27, repo público):
+      https://ziezo.com.br/ziezo-dropshipping/
+- [ ] Domínio definitivo da loja (ex.: loja.ziezo.com.br)
 - [ ] SEO de publicação: pré-renderizar uma página HTML por rota
       (produto/departamento) com title/meta/OG/JSON-LD próprios — rota por
       hash não indexa produto nem gera preview de link; og:image absoluta
@@ -67,3 +74,11 @@ Estrutura inicial pronta. Para virar loja de verdade, nesta ordem:
   espelho+nécessaire (R$ 9,90), vazios com destaques, máscaras CEP/telefone,
   erro de checkout específico com foco. SEO: title/description por rota,
   OG/Twitter estáticos (og:image na publicação), JSON-LD sem dado inventado.
+
+- 2026-12-29: imagens ilustrativas integradas aos 12 produtos
+  (assets/img/products/<id>.webp, 900x900, qualidade 80). Cards com
+  loading lazy, galeria eager/fetchpriority, object-fit contain sobre
+  branco, aspect-ratio 1/1 sem salto de layout, alt descritivo e
+  placeholder de ícone como fallback via onerror. Nota de honestidade na
+  página do produto; foto real do fornecedor segue pendente antes de
+  vender de verdade.

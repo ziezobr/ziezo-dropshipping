@@ -173,7 +173,15 @@ h1:focus, main:focus { outline: none; }
   background: rgba(255, 255, 255, 0.94); border: 1px solid var(--line); border-radius: 999px;
   font-size: 11px; font-weight: 500; color: var(--muted);
 }
-.product-img { aspect-ratio: 1 / 1; object-fit: contain; width: 100%; background: #fff; }
+/* imagem do produto: quadrada, contain sobre branco, sem salto de layout;
+   placeholder de ícone só aparece se a imagem faltar/falhar */
+.product-media { position: relative; display: block; aspect-ratio: 1 / 1; background: #fff; border-bottom: 1px solid var(--line); }
+.product-media .product-visual { display: none; height: 100%; border-bottom: 0; }
+.product-media:has(.product-img.is-broken) .product-visual { display: flex; }
+.product-img { display: block; aspect-ratio: 1 / 1; object-fit: contain; width: 100%; height: 100%; background: #fff; }
+.product-img.is-broken { display: none; }
+.cart-row__media .product-media { border-bottom: 0; }
+.product__media .product-media { border-bottom: 0; }
 .card__body { padding: 12px 14px 14px; display: flex; flex-direction: column; flex: 1; }
 .card__cat { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .card__title {

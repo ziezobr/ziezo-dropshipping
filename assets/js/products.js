@@ -5,8 +5,9 @@
  *
  * ATENÇÃO: os produtos e preços abaixo são a LINHA INICIAL planejada.
  * Antes de vender de verdade, cada item precisa de fornecedor validado
- * (custo + frete + prazo confirmados e pedido-teste) e foto real no campo
- * `imagem`. `avaliacao` e `vendas` ficam em 0 até existirem dados reais —
+ * (custo + frete + prazo confirmados e pedido-teste) e foto real do
+ * fornecedor no campo `imagem` — hoje as imagens são ILUSTRATIVAS
+ * (geradas, fundo branco), e a página do produto avisa isso. `avaliacao` e `vendas` ficam em 0 até existirem dados reais —
  * a loja não exibe avaliação inventada. `precoAntigo` fica em 0 até existir
  * preço anterior efetivamente praticado — desconto sem histórico real é
  * propaganda enganosa; a loja não exibe riscado nem "% OFF" sem esse dado.
@@ -25,7 +26,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    imagem: "",
+    imagem: "assets/img/products/light-bar-monitor.webp",
     descricao:
       "Encaixa no topo do monitor e ilumina a mesa sem reflexo na tela. Temperatura de cor ajustável.",
   },
@@ -39,7 +40,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    imagem: "",
+    imagem: "assets/img/products/fita-led-rgb.webp",
     descricao:
       "Dois rolos de 5 metros com controle remoto e fita autoadesiva. Um para a mesa, outro para prateleira ou quarto.",
   },
@@ -53,7 +54,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    imagem: "",
+    imagem: "assets/img/products/suporte-headset.webp",
     descricao:
       "Suporte de mesa com iluminação RGB e hub USB para periféricos. Base antiderrapante.",
   },
@@ -67,7 +68,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    imagem: "",
+    imagem: "assets/img/products/kit-organizador-cabos.webp",
     descricao:
       "Canaleta, clips adesivos e abraçadeiras reutilizáveis para organizar os cabos do PC, do monitor e dos carregadores.",
   },
@@ -83,7 +84,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    imagem: "",
+    imagem: "assets/img/products/luminaria-sensor-kit3.webp",
     descricao:
       "Acendem ao detectar movimento e apagam sozinhas. Recarregáveis via USB, fixação magnética sem furos. Para corredor, armário, escada e banheiro.",
   },
@@ -97,7 +98,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    imagem: "",
+    imagem: "assets/img/products/escova-limpeza-eletrica.webp",
     descricao:
       "Escova elétrica recarregável com 5 cabeças intercambiáveis, para banheiro, rejunte, fogão e pia.",
   },
@@ -111,7 +112,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    imagem: "",
+    imagem: "assets/img/products/organizador-giratorio.webp",
     descricao:
       "Dois andares giratórios para temperos, molhos e utensílios. Base antiderrapante e borda de contenção.",
   },
@@ -125,7 +126,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    imagem: "",
+    imagem: "assets/img/products/organizador-gavetas-kit.webp",
     descricao:
       "Seis divisórias dobráveis para roupas e acessórios. Dobram para guardar ocupando pouco espaço.",
   },
@@ -141,7 +142,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    imagem: "",
+    imagem: "assets/img/products/kit-espelho-necessaire.webp",
     componentes: ["espelho-led-portatil", "necessaire-organizadora"],
     descricao:
       "Espelho LED recarregável com intensidade ajustável e nécessaire com compartimentos para maquiagem e skincare.",
@@ -156,7 +157,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: true,
-    imagem: "",
+    imagem: "assets/img/products/espelho-led-portatil.webp",
     descricao:
       "Iluminação uniforme com intensidade ajustável, bateria recarregável. Dobra e cabe na bolsa.",
   },
@@ -170,7 +171,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    imagem: "",
+    imagem: "assets/img/products/escova-facial-eletrica.webp",
     descricao:
       "Cerdas de silicone com vibração ajustável, resistente a respingos. Recarregável.",
   },
@@ -184,7 +185,7 @@ window.ZIEZO_PRODUCTS = [
     avaliacao: 0,
     vendas: 0,
     destaque: false,
-    imagem: "",
+    imagem: "assets/img/products/necessaire-organizadora.webp",
     descricao:
       "Compartimentos para maquiagem e skincare, gancho para pendurar e tecido impermeável.",
   },
